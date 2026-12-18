@@ -1,0 +1,56 @@
+{
+ "service_started_at": "2026-12-17T06:00:00+00:00",
+ "mode": "continuous",
+ "next_run_at": "2026-12-17T09:01:03+00:00",
+ "last_run": {
+  "started_at": "2026-12-17T09:00:03+00:00",
+  "finished_at": "2026-12-17T09:00:44.300000+00:00",
+  "duration_seconds": 41.3,
+  "file_status": "ok",
+  "is_zero_out_run": false,
+  "warehouse_id": "507",
+  "total_rows_in_file": 33,
+  "total_targets": 30,
+  "skipped_unchanged": 16,
+  "stocks_source": "wb",
+  "wb_read_error": "",
+  "cache_stale_count": 0,
+  "pushed_ok": 12,
+  "pushed_failed_count": 2,
+  "pushed_failed": [
+   {
+    "barcode": "4600000000005",
+    "amount": 60,
+    "error": "нет карточки с этим баркодом в кабинете продавца"
+   },
+   {
+    "barcode": "4600000000018",
+    "amount": 20,
+    "error": "HTTP 429: banned for repeated 429, исчерпаны повторы"
+   }
+  ],
+  "skipped_validation": [
+   {
+    "line_no": 7,
+    "raw": "4600000000099;н/д",
+    "reason": "остаток не является целым числом"
+   },
+   {
+    "line_no": 19,
+    "raw": "4600000000123;-3",
+    "reason": "отрицательный остаток"
+   }
+  ],
+  "duplicate_barcodes": [
+   {
+    "barcode": "4600000000003",
+    "values": [
+     5,
+     6
+    ],
+    "used": 6
+   }
+  ],
+  "error": ""
+ }
+}

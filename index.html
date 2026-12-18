@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дашборд продавца</title>
+<meta name="description" content="Продажи, остатки, цены и статус синхронизации остатков с маркетплейсом на одной странице.">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // тема до отрисовки, чтобы не мигало
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#products">К таблице товаров</a>
+<header class="top">
+  <div>
+    <h1>Дашборд продавца</h1>
+    <p class="sub" id="period">Загрузка данных…</p>
+  </div>
+  <div class="actions">
+    <label class="btn" for="status-file">Загрузить свой status.json</label>
+    <input id="status-file" type="file" accept="application/json,.json" hidden>
+    <button class="btn" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Ключевые показатели"></section>
+
+  <div class="row">
+    <section class="card wide" aria-labelledby="rev-title">
+      <h2 id="rev-title">Выручка по дням</h2>
+      <div class="chart-wrap" id="revenue-chart"></div>
+      <div class="tooltip" id="tooltip" role="status" hidden></div>
+    </section>
+    <section class="card" aria-labelledby="sync-title">
+      <h2 id="sync-title">Синхронизация остатков</h2>
+      <div id="sync"></div>
+    </section>
+  </div>
+
+  <div class="row halves">
+    <section class="card" aria-labelledby="top-title">
+      <h2 id="top-title">Топ-5 по выручке</h2>
+      <div id="top"></div>
+    </section>
+    <section class="card" aria-labelledby="restock-title">
+      <h2 id="restock-title">Нужно пополнить</h2>
+      <p class="hint">Товары, которых нет или хватит меньше чем на 7 дней при текущих продажах.</p>
+      <ol class="restock" id="restock"></ol>
+    </section>
+  </div>
+
+  <section class="card" id="products" aria-labelledby="prod-title">
+    <div class="table-head">
+      <h2 id="prod-title">Товары</h2>
+      <div class="filters">
+        <label class="visually-hidden" for="search">Поиск</label>
+        <input id="search" type="search" placeholder="Название, артикул или баркод">
+        <label class="visually-hidden" for="status-filter">Фильтр</label>
+        <select id="status-filter">
+          <option value="all">Все товары</option>
+          <option value="out">Нет в наличии</option>
+          <option value="low">Заканчиваются (меньше 7 дней)</option>
+          <option value="changed">Цена изменилась</option>
+        </select>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  Демо-данные синтетические. Формат статуса — <code>status.json</code> из
+  <a href="https://github.com/Reilereet/wb-stock-sync">wb-stock-sync</a>. Без фреймворков: HTML, CSS, JavaScript.
+</footer>
+<noscript><p class="foot">Для дашборда нужен JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
